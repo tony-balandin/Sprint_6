@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import allure
+from selenium.webdriver.common.by import By
 
 from locators.order_page_locators import OrderPageLocators
 from pages.base_page import BasePage
@@ -18,7 +19,11 @@ class OrderPage(BasePage):
         self.type(OrderPageLocators.ADDRESS_INPUT, address)
 
         self.click(OrderPageLocators.METRO_INPUT)
-        self.click(OrderPageLocators.METRO_OPTION_BY_TEXT(metro))
+        option = (
+            By.XPATH,
+            f"//button[contains(@class,'select-search__option')][.//div[normalize-space(.)='{metro}']]",
+        )
+        self.click(option)
 
         self.type(OrderPageLocators.PHONE_INPUT, phone)
 

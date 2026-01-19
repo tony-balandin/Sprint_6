@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import allure
+from selenium.webdriver.common.by import By
 
 from data.urls import BASE_URL
 from locators.main_page_locators import MainPageLocators
@@ -33,12 +34,11 @@ class MainPage(BasePage):
             raise IndexError(f"FAQ index {index} out of range (found {len(items)} items)")
 
         heading_el = items[index]
-        # Scroll by element (do not rely on locator visibility)
         self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", heading_el)
         self.driver.execute_script("arguments[0].click();", heading_el)
 
         panel_id = heading_el.get_attribute("aria-controls")
-        answer_locator = MainPageLocators.FAQ_PANEL_BY_ID(panel_id)
+        answer_locator = (By.ID, panel_id)
         answer_el = self.wait_visible(answer_locator)
         return answer_el.text
 

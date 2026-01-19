@@ -16,6 +16,10 @@ class BasePage:
     def wait_visible(self, locator, timeout: Optional[int] = None):
         return WebDriverWait(self.driver, timeout or self.timeout).until(EC.visibility_of_element_located(locator))
 
+    def wait_present(self, locator, timeout: Optional[int] = None):
+        """Wait until element is present in the DOM (visibility not required)."""
+        return WebDriverWait(self.driver, timeout or self.timeout).until(EC.presence_of_element_located(locator))
+
     def wait_invisible(self, locator, timeout: Optional[int] = None) -> bool:
         """Wait until element becomes invisible or is removed from the DOM."""
         return WebDriverWait(self.driver, timeout or self.timeout).until(
@@ -40,6 +44,25 @@ class BasePage:
 
     def get_url(self) -> str:
         return self.driver.current_url
+
+    def wait_url_contains(self, part: str, timeout: Optional[int] = None) -> bool:
+        """Wait until current URL contains a substring."""
+        return WebDriverWait(self.driver, timeout or self.timeout).until(EC.url_contains(part))
+
+    def get_window_handles(self) -> list:
+        return self.driver.window_handles
+
+    def switch_to_window(self, handle: str) -> None:
+        self.driver.switch_to.window(handle)
+
+    def close_current_window(self) -> None:
+        self.driver.close()
+
+    def switch_to_window(self, handle: str) -> None:
+        self.driver.switch_to.window(handle)
+
+    def close_current_window(self) -> None:
+        self.driver.close()
 
     def switch_to_new_window(self, previous_handles: list[str]) -> None:
         """Switch to a newly opened browser window/tab."""
